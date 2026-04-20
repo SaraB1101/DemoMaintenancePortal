@@ -1,0 +1,213 @@
+﻿@model List<UserPortal.Models.UserListViewModel>
+@using UserPortal.Helpers
+
+@{
+    ViewData["Title"] = "Users";
+    ViewData["Section"] = "Management";
+}
+
+<link href="~/css/users.css" rel="stylesheet" />
+
+<div class="users-wrapper">
+
+    <!-- HEADER -->
+    <div class="users-header">
+        <div>
+            <h1>User Management</h1>
+            <p>Manage system users and permissions</p>
+        </div>
+
+        <a asp-action="CreateUser" class="create-btn">
+            + Create User
+        </a>
+    </div>
+    <div class="users-layout">
+
+        <!-- LEFT FILTER PANEL -->
+        <aside class="users-filters">
+        <form method="get">
+                <div class="filter-group">
+                    <!-- SEARCH -->
+                    <div class="filter-group">
+                        <h5>Search</h5>
+                        <input type="text"
+                               name="search"
+                               placeholder="Name, email..."
+                               value="@ViewBag.Search" />
+                    </div>
+
+
+                    <!-- ROLE -->
+                    <div class="filter-group">
+                        <h5>Role</h5>
+                        @foreach (var r in ViewBag.Roles)
+                        {
+                            <label>
+                                <input type="radio"
+                                       name="role"
+                                       value="@r"
+                                       @(ViewBag.CurrentRole == r ? "checked" : "") />
+                                @r
+                            </label>
+                        }
+                        <label>
+                            <input type="radio" name="role" value="" @(ViewBag.CurrentRole == null ? "checked" : "") />
+                            All
+                        </label>
+                    </div>
+
+
+                    <!-- STATUS -->
+                    <div class="filter-group">
+                        <h5>Status</h5>
+
+                        <label>
+                            <input type="radio" name="isActive" value="true"
+                                   @(ViewBag.CurrentStatus?.ToString() == "True" ? "checked" : "") />
+                            Active
+                        </label>
+
+                        <label>
+                            <input type="radio" name="isActive" value="false"
+                                   @(ViewBag.CurrentStatus?.ToString() == "False" ? "checked" : "") />
+                            Inactive
+                        </label>
+
+                        <label>
+                            <input type="radio" name="isActive" value=""
+                                   @(ViewBag.CurrentStatus == null ? "checked" : "") />
+                            All
+                        </label>
+                    </div>
+
+                    <button type="submit" class="filter-btn">Apply Filters</button>
+
+                    <a asp-action="Users" class="filter-btn clear">
+                        Clear Filters
+                    </a>
+
+            </form>
+        </aside>
+
+        <!-- RIGHT CONTENT -->
+        <div class="users-cards">
+
+            @foreach (var user in Model)
+            {
+                <div class="user-card">
+
+                    <div class="user-left">
+                        <div class="user-role">@user.Role</div>
+
+                        <div class="user-status @(user.IsActive ? "active" : "inactive")">
+                            @(user.IsActive ? "Active" : "Inactive")
+                        </div>
+                    </div>
+
+                    <div class="user-content">
+
+                        <div class="user-grid">
+
+                            <div class="field">
+                                <span>Name</span>
+                                <strong>@user.Name</strong>
+                            </div>
+
+                            <div class="field">
+                                <span>Email</span>
+                                <strong>@user.Email</strong>
+                            </div>
+
+                            <div class="field">
+                                <span>Employee #</span>
+                                <strong>@user.EmployeeNumber</strong>
+                            </div>
+
+                            <div class="field">
+                                <span>Company</span>
+                                <strong>@user.CompanyName</strong>
+                            </div>
+
+                            <div class="field">
+                                <span>Country</span>
+                                <strong>@user.Country</strong>
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                    <div class="user-actions">
+
+                        <a asp-action="Details" asp-route-id="@user.Id" class="btn-action">
+                            Details
+                        </a>
+
+                        <a asp-action="Edit" asp-route-id="@user.Id" class="btn-action btn-edit">Edit</a>
+
+                        @if (user.IsActive)
+                        {
+                            <form asp-action="Deactivate" method="post">
+                                <input type="hidden" name="id" value="@user.Id" />
+                                <button class="btn-action btn-delete">Deactivate</button>
+                            </form>
+                        }
+                        else
+                        {
+                            <form asp-action="Activate" method="post">
+                                <input type="hidden" name="id" value="@user.Id" />
+                                <button class="btn-action success">Activate</button>
+                            </form>
+                        }
+
+                    </div>
+
+                </div>
+            }
+
+        </div>
+
+    </div>
+
+    @if (ViewBag.TotalPages > 1)
+    {
+        <div class="pagination">
+
+            @if (ViewBag.CurrentPage > 1)
+            {
+                <a asp-action="Users"
+                   asp-route-page="@(ViewBag.CurrentPage - 1)"
+                   asp-route-role="@ViewBag.CurrentRole"
+                   asp-route-isActive="@ViewBag.CurrentStatus"
+                   asp-route-search="@ViewBag.Search">
+                    ← Previous
+                </a>
+            }
+
+            @for (int i = 1; i <= ViewBag.TotalPages; i++)
+            {
+                <a asp-action="Users"
+                   asp-route-page="@i"
+                   asp-route-role="@ViewBag.CurrentRole"
+                   asp-route-isActive="@ViewBag.CurrentStatus"
+                   asp-route-search="@ViewBag.Search"
+                   class="@(i == ViewBag.CurrentPage ? "active" : "")">
+                    @i
+                </a>
+            }
+
+            @if (ViewBag.CurrentPage < ViewBag.TotalPages)
+            {
+                <a asp-action="Users"
+                   asp-route-page="@(ViewBag.CurrentPage + 1)"
+                   asp-route-role="@ViewBag.CurrentRole"
+                   asp-route-isActive="@ViewBag.CurrentStatus"
+                   asp-route-search="@ViewBag.Search">
+                    Next →
+                </a>
+            }
+
+        </div>
+    }
+
+</div>

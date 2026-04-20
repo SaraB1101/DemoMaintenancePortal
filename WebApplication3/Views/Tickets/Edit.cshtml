@@ -1,0 +1,79 @@
+﻿@model UserPortal.Models.Ticket
+
+@{
+    ViewData["Title"] = "Edit Ticket";
+}
+
+<link rel="stylesheet" href="~/css/ticket.css" />
+
+<div class="ticket-form-wrapper">
+
+    <div class="ticket-form-card">
+
+        <div class="ticket-form-title">Edit Ticket</div>
+
+        <form asp-action="Edit">
+
+            <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
+
+            <input type="hidden" asp-for="Id" />
+
+            <div class="form-floating mb-3">
+                <input asp-for="Title" class="form-control" placeholder="Title" />
+                <label asp-for="Title">Title</label>
+                <span asp-validation-for="Title" class="text-danger"></span>
+            </div>
+
+            <div class="form-floating mb-3">
+                <input asp-for="Description" class="form-control" placeholder="Description" />
+                <label asp-for="Description">Description</label>
+                <span asp-validation-for="Description" class="text-danger"></span>
+            </div>
+
+            <div class="form-group mb-3">
+                <label asp-for="Criticality" class="control-label"></label>
+                <select asp-for="Criticality" class="form-control" asp-items="Html.GetEnumSelectList<TicketCriticality>()"></select>
+                <span asp-validation-for="Criticality" class="text-danger"></span>
+            </div>
+
+            <div class="form-floating mb-3">
+                <input asp-for="Equipment" class="form-control" placeholder="Equipment" />
+                <label asp-for="Equipment">Equipment</label>
+                <span asp-validation-for="Equipment" class="text-danger"></span>
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label">Breakdown Date</label>
+                <input asp-for="BreakdownDate" class="form-control" type="datetime-local" />
+                <span asp-validation-for="BreakdownDate" class="text-danger"></span>
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label">Required Resolution Date</label>
+                <input asp-for="RequiredResolutionDate" class="form-control" type="datetime-local" />
+                <span asp-validation-for="RequiredResolutionDate" class="text-danger"></span>
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label">Type</label>
+                <select asp-for="Type" class="form-control" asp-items="@(ViewData["Type"] as SelectList)"></select>
+                <span asp-validation-for="Type" class="text-danger"></span>
+            </div>
+
+            <button type="submit" class="ticket-submit">
+                Save Changes
+            </button>
+
+        </form>
+
+        <a asp-action="Index" class="ticket-back">
+            ← Back to tickets
+        </a>
+
+    </div>
+
+</div>
+
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+}

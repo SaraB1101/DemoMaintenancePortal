@@ -1,0 +1,65 @@
+﻿@model CreateUserViewModel
+
+<h2>Create User</h2>
+
+<div asp-validation-summary="All" class="text-danger"></div>
+
+<form asp-action="CreateUser" method="post">
+
+    <div class="mb-3">
+        <label>Name</label>
+        <input asp-for="Name" class="form-control" />
+        <span asp-validation-for="Name" class="text-danger"></span>
+    </div>
+
+    <div class="mb-3">
+        <label>Email (optional)</label>
+        <input asp-for="Email" class="form-control" />
+    </div>
+
+    <div class="mb-3">
+        <label>Employee Number</label>
+        <input asp-for="EmployeeNumber" class="form-control" />
+        <span asp-validation-for="EmployeeNumber" class="text-danger"></span>
+    </div>
+    <div class="mb-3">
+        <label>Company</label>
+        <select asp-for="CompanyId" asp-items="ViewBag.Companies" class="form-control">
+            <option value="">Select Company</option>
+        </select>
+        <span asp-validation-for="CompanyId" class="text-danger"></span>
+    </div>
+
+    <div class="mb-3">
+        <label>Taxpayer Number</label>
+        <input asp-for="TaxpayerNumber" class="form-control" />
+        <span asp-validation-for="TaxpayerNumber" class="text-danger"></span>
+    </div>
+    <div class="mb-3">
+        <label asp-for="Gender" class="form-label"></label>
+        <select asp-for="Gender" class="form-control">
+            <option value="">Select Gender</option>
+            <option>Male</option>
+            <option>Female</option>
+            <option>Other</option>
+        </select>
+        <span asp-validation-for="Gender" class="text-danger"></span>
+    </div>
+    <div class="mb-3">
+        <label>Department</label>
+        <select asp-for="DepartmentId" asp-items="ViewBag.Departments" class="form-control">
+            <option value="">Select Department</option>
+        </select>
+        <span asp-validation-for="DepartmentId" class="text-danger"></span>
+    </div>
+
+    <div class="mb-3">
+        <label>Role</label>
+        <select asp-for="Role" asp-items="ViewBag.Roles" class="form-control"></select>
+        <span asp-validation-for="Role" class="text-danger"></span>
+    </div>
+
+    <button class="btn btn-success">Create User</button>
+    <a asp-action="Users" class="btn btn-secondary mt-3">Back</a>
+
+</form>

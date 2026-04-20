@@ -1,0 +1,25 @@
+# Build output
+**/bin/
+**/obj/
+
+# Keep local EF snapshots/migrations private
+WebApplication3/Migrations/
+
+# Visual Studio / Rider / VS Code user files
+.vs/
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+
+# Local tool and cache folders
+TestResults/
+.idea/
+
+# Local secrets/config overrides
+**/appsettings.Local.json
+**/appsettings.*.local.json
+
+# OS files
+.DS_Store
+Thumbs.db

@@ -1,0 +1,326 @@
+﻿.users-wrapper {
+    padding: 30px;
+}
+
+    .users-wrapper .users-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 25px;
+    }
+
+        .users-wrapper .users-header h1 {
+            margin: 0;
+        }
+
+        .users-wrapper .users-header p {
+            margin: 0;
+            color: #777;
+        }
+
+    .users-wrapper .create-btn {
+        padding: 8px 18px;
+        border-radius: 25px;
+        border: 1.5px solid #33593E;
+        color: #33593E;
+        text-decoration: none;
+        font-size: 13px;
+        font-weight: bold;
+        letter-spacing: 0.08em;
+        transition: 0.3s;
+    }
+
+        .users-wrapper .create-btn:hover {
+            background: #e50a7d;
+            border-color: #e50a7d;
+            color: #fff;
+        }
+
+
+/* GRID */
+    .users-wrapper .users-cards {
+        display: flex;
+        flex-direction: column;
+        gap: 15px;
+    }
+
+/* CARD */
+    .users-wrapper .user-card {
+        background: white;
+        border-radius: 14px;
+        padding: 18px;
+        box-shadow: 0 5px 20px rgba(0,0,0,0.06);
+        display: flex;
+        justify-content: space-between;
+        align-items: stretch;
+        gap: 20px;
+    }
+
+/* TOP */
+    .users-wrapper .user-top {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+    }
+
+    .users-wrapper .user-avatar {
+        width: 45px;
+        height: 45px;
+        border-radius: 50%;
+        background: #6c63ff;
+        color: white;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-weight: bold;
+        font-size: 18px;
+    }
+
+    .users-wrapper .user-email {
+        font-size: 0.85rem;
+        color: #777;
+    }
+
+/* INFO */
+    .users-wrapper .user-info {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 10px;
+    }
+
+        .users-wrapper .user-info span {
+            font-size: 0.75rem;
+            color: #888;
+        }
+
+        .users-wrapper .user-info strong {
+            display: block;
+        }
+
+/* STATUS */
+.status.active {
+    color: #28a745;
+}
+
+.status.inactive {
+    color: #dc3545;
+}
+
+/* ROLE COLORS */
+.role.admin {
+    color: #007bff;
+}
+
+.role.superadmin {
+    color: #6f42c1;
+}
+
+.role.technician {
+    color: #fd7e14;
+}
+
+.role.employee {
+    color: #20c997;
+}
+
+/* ACTIONS */
+.user-actions {
+    min-width: 130px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    justify-content: center;
+}
+
+.btn-action {
+    width: 100%;
+    padding: 7px 10px;
+    border-radius: 8px;
+    text-align: center;
+    font-size: 0.8rem;
+    background: #f1f3f5;
+    border: none;
+    text-decoration: none;
+    color: #333;
+    font-weight: 500;
+}
+
+    .btn-action:hover {
+        opacity: 0.9;
+    }
+
+    .btn-action.btn-edit {
+        background: #e7f1ff;
+        color: #0d6efd;
+    }
+
+    .btn-action.btn-delete {
+        background: #fdecea;
+        color: #dc3545;
+    }
+
+    .btn-action.success {
+        background: #e6f4ea;
+        color: #28a745;
+    }
+.btn-edit {
+    background: #007bff;
+    color: white;
+}
+
+.btn-delete {
+    background: #dc3545;
+    color: white;
+}
+
+.btn-action.success {
+    background: #28a745;
+    color: white;
+}
+
+
+
+.users-layout {
+    display: grid;
+    grid-template-columns: 260px 1fr;
+    gap: 25px;
+    align-items: start;
+}
+
+.users-filters {
+    background: white;
+    padding: 20px;
+    border-radius: 14px;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.06);
+    position: sticky;
+    top: 20px;
+}
+
+.filter-group {
+    margin-bottom: 20px;
+}
+
+    .filter-group h5 {
+        margin-bottom: 10px;
+        font-size: 0.9rem;
+        color: #555;
+    }
+
+    .filter-group label {
+        display: block;
+        margin-bottom: 6px;
+        font-size: 0.85rem;
+        cursor: pointer;
+    }
+
+    .filter-group input[type="text"] {
+        width: 100%;
+        padding: 8px;
+        border-radius: 6px;
+        border: 1px solid #ddd;
+    }
+
+.filter-btn {
+    width: 100%;
+    padding: 8px;
+    border-radius: 10px;
+    border: none;
+    background: #33593E;
+    color: white;
+    margin-top: 10px;
+    cursor: pointer;
+}
+    .filter-btn:hover {
+        background: #2a4b34;
+    }
+
+    .filter-btn.clear {
+        background: #33593E;
+        text-align: center;
+        display: block;
+        text-decoration: none;
+    }
+
+.user-left {
+    min-width: 120px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    align-items: flex-start;
+}
+
+.user-role {
+    font-weight: 700;
+    font-size: 0.85rem;
+    text-transform: uppercase;
+    color: #555;
+}
+
+.user-status {
+    padding: 6px 10px;
+    border-radius: 20px;
+    font-size: 0.75rem;
+    font-weight: 600;
+}
+
+    .user-status.active {
+        background: #e6f4ea;
+        color: #28a745;
+    }
+
+    .user-status.inactive {
+        background: #fdecea;
+        color: #dc3545;
+    }
+
+.user-grid {
+    width: 100%;
+    max-width: 700px; /* 👈 CRITICAL: prevents over-stretch */
+
+    display: grid;
+    grid-template-columns: repeat(3, minmax(140px, 1fr));
+    gap: 12px 20px;
+}
+
+.field span {
+    display: block;
+    font-size: 0.75rem;
+    color: #888;
+    margin-bottom: 2px;
+}
+
+.field strong {
+    font-size: 0.95rem;
+}
+.users-wrapper .pagination {
+    display: flex;
+    justify-content: center;
+    gap: 8px;
+    margin-top: 30px;
+}
+
+    .users-wrapper .pagination a {
+        padding: 8px 14px;
+        border-radius: 8px;
+        background: #f3f4f6;
+        text-decoration: none;
+        color: #333;
+        font-size: 13px;
+        transition: 0.2s;
+    }
+        .users-wrapper .pagination a:hover {
+            background: #33593E;
+            color: white;
+        }
+
+        .users-wrapper .pagination a.active {
+            background: #33593E;
+            color: white;
+            font-weight: 600;
+        }
+
+.user-content {
+    flex: 1;
+    display: flex;
+    align-items: center;
+}

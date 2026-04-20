@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="320" height="90" viewBox="0 0 320 90" role="img" aria-label="Demo Maintenance Portal">
+  <rect width="320" height="90" rx="14" fill="#1f2937"/>
+  <g transform="translate(18,18)">
+    <rect x="0" y="0" width="54" height="54" rx="10" fill="#0ea5e9"/>
+    <path d="M13 32h28v8H13zM24 13h8v28h-8z" fill="#ffffff"/>
+  </g>
+  <text x="86" y="40" fill="#ffffff" font-family="Segoe UI, Arial, sans-serif" font-size="20" font-weight="700">Demo Maintenance</text>
+  <text x="86" y="63" fill="#93c5fd" font-family="Segoe UI, Arial, sans-serif" font-size="16">Portal</text>
+</svg>

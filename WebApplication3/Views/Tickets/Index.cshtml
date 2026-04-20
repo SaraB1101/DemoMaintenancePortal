@@ -1,0 +1,440 @@
+﻿@model IEnumerable<UserPortal.Models.Ticket>
+
+@{
+    ViewData["Title"] = "Maintenance Tickets";
+    ViewData["Section"] = "Tickets";
+}
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="~/css/ticket.css" rel="stylesheet" />
+
+@functions {
+    string GetStatusClass(TicketStatus status)
+    {
+        return status switch
+        {
+            TicketStatus.Pending => "bg-secondary",
+            TicketStatus.InProgress => "bg-primary",
+            TicketStatus.Open => "bg-warning",
+            TicketStatus.AwaitingApproval => "bg-info text-dark",
+            TicketStatus.Closed => "bg-closed",
+            _ => "bg-light text-dark"
+        };
+    }
+}
+
+@functions {
+    string GetCriticalityClass(TicketCriticality c)
+    {
+        return c switch
+        {
+            TicketCriticality.Low => "crit-low",
+            TicketCriticality.Medium => "crit-medium",
+            TicketCriticality.High => "crit-high",
+            TicketCriticality.Critical => "crit-critical",
+            _ => ""
+        };
+    }
+}
+
+@{
+    var userId = User?.FindFirst(System.Security.Claims.ClaimTypes.NameIdentifier)?.Value;
+}
+
+
+
+<div class="tickets-wrapper">
+
+    <!-- Cabeçalho com título e botão -->
+    <div class="tickets-header">
+        <div>
+            <h1 class="tickets-title">Maintenance Tickets</h1>
+            <p class="tickets-subtitle">Manage and track maintenance requests</p>
+        </div>
+
+        @if (User.IsInRole("Employee") || User.IsInRole("Admin") || User.IsInRole("SuperAdmin"))
+        {
+            <a asp-action="Create" class="ticket-create-btn">
+                + New Ticket
+            </a>
+        }
+    </div>
+
+    <div class="tickets-layout">
+
+        <!-- LEFT FILTER PANEL -->
+        <aside class="tickets-filters">
+            <form method="get">
+                <div class="filter-group">
+                    <h5>Search</h5>
+                    <div class="search-input">
+                    <input type="text"
+                           name="search"
+                           placeholder="Title, description, user..."
+                           value="@ViewBag.Search" />
+                    </div>
+                </div>
+
+                <!-- STATUS -->
+                <div class="filter-group">
+                    <h5>Status</h5>
+                    @foreach (var status in Enum.GetValues(typeof(TicketStatus)))
+                    {
+                        <label>
+                            <input type="checkbox" name="statuses" value="@status"
+                                   @(Context.Request.Query["statuses"].Contains(status.ToString()) ? "checked" : "") />
+                            @status
+                        </label>
+                    }
+                </div>
+
+                <!-- CRITICALITY -->
+                <div class="filter-group">
+                    <h5>Priority</h5>
+                    @foreach (var crit in Enum.GetValues(typeof(TicketCriticality)))
+                    {
+                        <label>
+                            <input type="checkbox" name="criticalities" value="@crit"
+                                   @(Context.Request.Query["criticalities"].Contains(crit.ToString()) ? "checked" : "") />
+                            @crit
+                        </label>
+                    }
+                </div>
+
+                <!-- DEPARTMENT -->
+                <div class="filter-group">
+                    <h5>Department</h5>
+                    @foreach (var dept in ViewBag.Departments as List<Department>)
+                    {
+                        <label>
+                            <input type="checkbox" name="departments" value="@dept.Id"
+                                   @(Context.Request.Query["departments"].Contains(dept.Id.ToString()) ? "checked" : "") />
+                            @dept.Name
+                        </label>
+                    }
+                </div>
+
+                <button type="submit" class="filter-btn">Apply Filters</button>
+                <a asp-action="Index" class="filter-btn" style="margin-top:10px; display:block; text-align:center; text-decoration: none;">
+                    Clear Filters
+                </a>
+            </form>
+        </aside>
+
+        <!-- Card da tabela -->
+        <div class="tickets-cards">
+            @if (Model != null && Model.Any())
+            {
+            @foreach (var item in Model)
+            {
+
+                <div class="ticket-card">
+                        @{
+                            var isLate = item.RequiredResolutionDate < DateTime.Now
+                            && item.Status != TicketStatus.Closed;
+                        }
+
+                    <!-- LEFT SIDE -->
+                    <div class="ticket-left">
+                        <div class="ticket-id">@item.Id</div>
+
+                        <div class="ticket-criticality @GetCriticalityClass(item.Criticality)">
+                            @item.Criticality
+                        </div>
+
+                        <div class="ticket-status @GetStatusClass(item.Status)">
+                            @item.Status
+                        </div>
+                    </div>
+
+                    <!-- RIGHT SIDE -->
+                    <div class="ticket-content">
+
+
+                        <div class="ticket-grid">
+
+                            <div class="field">
+                                <span>Created</span>
+                                <strong>@item.RequestDate.ToString("dd-MM-yyyy")</strong>
+                            </div>
+
+                            <div class="field">
+                                <span>Requested</span>
+                                <strong>@item.RequestDate.ToString("dd-MM-yyyy")</strong>
+                            </div>
+
+                            <div class="field">
+                                <span>Employee ID</span>
+                                <strong>@item.CreatedBy?.EmployeeId</strong>
+                            </div>
+
+                            <div class="field wide">
+                                <span>Created By</span>
+                                <strong>@item.CreatedBy?.Name</strong>
+                            </div>
+
+                            <div class="field">
+                                <span>Department</span>
+                                <strong>@item.CreatedBy?.Department?.Name</strong>
+                            </div>
+
+                            <div class="field">
+                                <span>Location</span>
+                                <strong>@item.Equipment</strong>
+                            </div>
+
+                            <div class="field">
+                                <span>Equipment</span>
+                                <strong>@item.Equipment</strong>
+                            </div>
+
+                            <div class="field">
+                                <span>Title</span>
+                                <strong>@item.Title</strong>
+                            </div>
+
+                            <div class="field wide">
+                                <span>Description</span>
+                                <strong>@item.Description</strong>
+                            </div>
+
+                            <div class="field">
+                                <span>Type</span>
+                                <strong>@item.Type</strong>
+                            </div>
+
+                            <div class="field">
+                                <span>Required</span>
+                                <strong class="@(isLate ? "late-date" : "")">
+                                    @item.RequiredResolutionDate?.ToString("dd-MM-yyyy")
+                                </strong>
+
+                                @if (isLate)
+                                {
+                                    <div class="late-pill">Late</div>
+                                }
+                            </div>
+
+                            <div class="field">
+                                <span>Planned</span>
+                                <strong>@item.PlannedDate?.ToString("dd-MM-yyyy")</strong>
+                            </div>
+
+                                <div class="field">
+                                    <span>Time</span>
+                                    <strong>
+                                        @(item.PlannedTime > 0 ? $"{item.PlannedTime:0.##}h" : "-")
+                                    </strong>
+                                </div>
+
+                            <div class="field wide">
+                                <span>Technician</span>
+                                <strong>@item.Technician?.Name</strong>
+                            </div>
+
+                            <div class="field">
+                                <span>Resolution</span>
+                                <strong>@item.ResolutionDate?.ToString("dd-MM-yyyy")</strong>
+                            </div>
+                            <div class="field">
+                                <span>Company</span>
+                                <strong>@item.Company?.Name</strong>
+
+                                @if (User.IsInRole("Admin"))
+                                {
+                                    <br />
+                                    <small style="opacity:0.7;">
+                                        @item.Company?.Country
+                                    </small>
+                                }
+                            </div>
+
+                        </div>
+
+                    </div>
+                    <div class="ticket-actions-panel">
+
+                        <a asp-action="Details" asp-route-id="@item.Id" class="btn-action">Details</a>
+
+                            @if (!User.IsInRole("Technician"))
+                            {
+                                if (item.Status != TicketStatus.Closed || User.IsInRole("SuperAdmin"))
+                                {
+                                    <a asp-action="Edit" asp-route-id="@item.Id" class="btn-action btn-edit"></a>
+                                }
+
+                                <a asp-action="Delete" asp-route-id="@item.Id" class="btn-action btn-delete"></a>
+                            }
+
+                            @if ((User.IsInRole("MaintenanceManager") || User.IsInRole("Admin") || User.IsInRole("SuperAdmin")) && item.Status != TicketStatus.Closed)
+                        {
+                            <a asp-action="AssignTechnician" asp-route-id="@item.Id" class="btn-action warning">
+                                Assign
+                            </a>
+                        }
+
+                            @if ((User?.IsInRole("Technician") == true && item.TechnicianId == userId) || User?.IsInRole("Admin") == true || User?.IsInRole("SuperAdmin") == true)
+                        {
+                            if (item.Status == TicketStatus.Pending || item.Status == TicketStatus.Open)
+                            {
+                                <form asp-action="StartWork" method="post">
+                                    <input type="hidden" name="id" value="@item.Id" />
+                                    <button class="btn-action primary">Start</button>
+                                </form>
+                            }
+
+                            if (item.Status == TicketStatus.InProgress)
+                            {
+                                <form asp-action="FinishWork" method="post">
+                                    <input type="hidden" name="id" value="@item.Id" />
+                                    <button class="btn-action success">Finish</button>
+                                </form>
+
+                                <button class="btn-action warning" onclick="showPauseModal(@item.Id)">Pause</button>
+                            }
+                        }
+                            @if (item.Status == TicketStatus.AwaitingApproval &&
+                                                (User.IsInRole("Employee") && item.CreatedById == userId
+                                                || User.IsInRole("Admin")
+                                                || User.IsInRole("SuperAdmin")))
+                            {
+                                <form asp-action="Approve" method="post" style="display:inline;">
+                                    <input type="hidden" name="id" value="@item.Id" />
+                                    <button class="btn-action success">Approve</button>
+                                </form>
+
+                                <button class="btn-action danger" onclick="showRejectModal(@item.Id)">
+                                    Reject
+                                </button>
+                            }
+                            
+
+                    </div>
+
+                </div>
+            }
+            }
+            else
+            {
+                <p>No tickets available.</p>
+            }
+        </div>
+        
+    </div>
+    @if (ViewBag.TotalPages > 1)
+    {
+        <div class="pagination">
+
+            @if (ViewBag.CurrentPage > 1)
+            {
+                <a asp-action="Index"
+                   asp-route-page="@(ViewBag.CurrentPage - 1)"
+                   asp-route-search="@ViewBag.Search"
+                   asp-route-statuses="@Context.Request.Query["statuses"]"
+                   asp-route-criticalities="@Context.Request.Query["criticalities"]"
+                   asp-route-departments="@Context.Request.Query["departments"]"
+                   class="page-btn">
+                    ← Previous
+                </a>
+            }
+
+            @for (int i = 1; i <= ViewBag.TotalPages; i++)
+            {
+                <a asp-action="Index"
+                   asp-route-page="@i"
+                   asp-route-search="@ViewBag.Search"
+                   asp-route-statuses="@Context.Request.Query["statuses"]"
+                   asp-route-criticalities="@Context.Request.Query["criticalities"]"
+                   asp-route-departments="@Context.Request.Query["departments"]"
+                   class="page-btn @(i == ViewBag.CurrentPage ? "active" : "")">
+                    @i
+                </a>
+            }
+
+            @if (ViewBag.CurrentPage < ViewBag.TotalPages)
+            {
+                <a asp-action="Index"
+                   asp-route-page="@(ViewBag.CurrentPage + 1)"
+                   asp-route-search="@ViewBag.Search"
+                   asp-route-statuses="@Context.Request.Query["statuses"]"
+                   asp-route-criticalities="@Context.Request.Query["criticalities"]"
+                   asp-route-departments="@Context.Request.Query["departments"]"
+                   class="page-btn">
+                    Next →
+                </a>
+            }
+
+        </div>
+    }
+</div>
+
+    
+
+<!-- Modal Pause -->
+<div class="modal fade" id="pauseModal" tabindex="-1">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content shadow rounded">
+            <form asp-action="PauseWork" method="post">
+                <div class="modal-header bg-warning text-dark">
+                    <h5 class="modal-title">Pause Ticket</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <input type="hidden" id="pauseTicketId" name="id" />
+                    <div class="mb-3">
+                        <label>Reason</label>
+                        <textarea name="reason" class="form-control" required></textarea>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="submit" class="btn btn-warning">Confirm Pause</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+<!-- Modal Reject -->
+<div class="modal fade" id="rejectModal" tabindex="-1">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content shadow rounded">
+            <form asp-action="Reject" method="post">
+                <div class="modal-header bg-danger text-white">
+                    <h5 class="modal-title">Reject Ticket</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+
+                <div class="modal-body">
+                    <input type="hidden" id="rejectTicketId" name="id" />
+
+                    <div class="mb-3">
+                        <label>Reason for rejection</label>
+                        <textarea name="reason"
+                                  class="form-control"
+                                  required
+                                  placeholder="Explain why the ticket is being rejected..."></textarea>
+                    </div>
+                </div>
+
+                <div class="modal-footer">
+                    <button type="submit" class="btn btn-danger">
+                        Confirm Reject
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+<script>
+    function showPauseModal(ticketId) {
+        document.getElementById("pauseTicketId").value = ticketId;
+        var modal = new bootstrap.Modal(document.getElementById('pauseModal'));
+        modal.show();
+    }
+        function showRejectModal(ticketId) {
+        document.getElementById("rejectTicketId").value = ticketId;
+        var modal = new bootstrap.Modal(document.getElementById('rejectModal'));
+        modal.show();
+    }
+</script>

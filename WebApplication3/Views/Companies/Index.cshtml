@@ -1,0 +1,62 @@
+﻿@model IEnumerable<UserPortal.Models.Company>
+
+@{
+    ViewData["Title"] = "Index";
+    ViewData["Section"] = "Management";
+}
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+<link rel="stylesheet" href="~/css/company.css" />
+
+<div class="companies-wrapper">
+
+    <div class="companies-header">
+        <div class="companies-title">Companies</div>
+
+        <a asp-action="Create" class="create-btn">
+            + New Company
+        </a>
+    </div>
+
+    <div class="companies-card">
+
+        <table class="companies-table">
+            <thead>
+                <tr>
+                    <th>Country</th>
+                    <th>Name</th>
+                    <th>Address</th>
+                    <th>Taxpayer Number</th>
+                    <th></th>
+                </tr>
+            </thead>
+
+            <tbody>
+                @foreach (var item in Model)
+                {
+                    <tr>
+                        <td>@item.Country</td>
+                        <td>@item.Name</td>
+                        <td>@item.Address</td>
+                        <td>@item.TaxpayerNumber</td>
+                        <td class="table-actions">
+                            <a asp-action="Edit" asp-route-id="@item.Id">Edit</a>
+                            <a asp-action="Delete" asp-route-id="@item.Id">Delete</a>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+
+    </div>
+
+</div>
+
+@if (!Model.Any())
+{
+    <div style="text-align:center; padding:40px; opacity:0.6;">
+        No companies yet.<br />
+        Create your first one.
+    </div>
+}

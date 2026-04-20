@@ -1,0 +1,133 @@
+﻿/* LAYOUT */
+.app-layout {
+    display: flex;
+    height: 100vh;
+}
+
+/* SIDEBAR */
+.sidebar {
+    width: 240px;
+    background: #6fbf00;
+    color: white;
+    transition: 0.3s;
+    display: flex;
+    flex-direction: column;
+}
+
+    .sidebar.collapsed {
+        width: 70px;
+    }
+
+/* TOGGLE */
+.sidebar-toggle {
+    padding: 15px;
+    cursor: pointer;
+    font-size: 18px;
+}
+
+/* MENU */
+.menu {
+    padding: 10px;
+}
+
+/* SECTION */
+.menu-section {
+    margin-bottom: 10px;
+}
+
+/* TITLE */
+.menu-title {
+    padding: 10px;
+    font-weight: 600;
+    cursor: pointer;
+    display: flex;
+    justify-content: space-between;
+}
+
+/* ITEMS */
+.menu-items {
+    display: none;
+    padding-left: 10px;
+}
+
+    .menu-items a {
+        display: block;
+        padding: 8px;
+        color: white;
+        text-decoration: none;
+        border-radius: 6px;
+    }
+
+        .menu-items a:hover {
+            background: rgba(255,255,255,0.2);
+        }
+
+/* OPEN */
+.menu-section.open .menu-items {
+    display: block;
+}
+
+/* COLLAPSED MODE */
+.sidebar.collapsed .menu-title span,
+.sidebar.collapsed .menu-items {
+    display: none;
+}
+
+/* MAIN */
+.main {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+}
+
+/* TOPBAR */
+.topbar {
+    height: 60px;
+    background: white;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 20px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+}
+
+/* LEFT */
+.topbar-left {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.topbar-toggle {
+    border: none;
+    background: none;
+    font-size: 20px;
+}
+
+/* CONTENT */
+.content {
+    padding: 20px;
+    overflow-y: auto;
+}
+
+/* USER */
+.user-name {
+    margin-right: 10px;
+}
+
+/* BUTTONS */
+.logout-btn {
+    background: #dc3545;
+    color: white;
+    border: none;
+    padding: 6px 10px;
+    border-radius: 6px;
+}
+
+.login-btn {
+    background: #007bff;
+    color: white;
+    padding: 6px 10px;
+    border-radius: 6px;
+    text-decoration: none;
+}

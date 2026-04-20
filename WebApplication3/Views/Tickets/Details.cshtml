@@ -1,0 +1,200 @@
+﻿@model UserPortal.Models.Ticket
+
+@{
+    ViewData["Title"] = "Ticket Details";
+}
+<link href="~/css/ticket.css" rel="stylesheet" />
+
+<div class="details-wrapper">
+
+    <div class="details-card">
+
+        <!-- HEADER -->
+        <div class="details-header">
+            <h2>Ticket #@Model.Id</h2>
+            <span class="status-badge status-@Model.Status">
+                @Model.Status
+            </span>
+        </div>
+
+        <!-- BASIC INFO -->
+        <div class="details-section">
+            <h4>General Information</h4>
+
+            <div class="details-grid">
+                <div class="field">
+                    <span>Title</span>
+                    <strong>@Model.Title</strong>
+                </div>
+
+                <div class="field wide">
+                    <span>Description</span>
+                    <strong>@Model.Description</strong>
+                </div>
+
+                <div class="field">
+                    <span>Type</span>
+                    <strong>@Model.Type</strong>
+                </div>
+
+                <div class="field">
+                    <span>Criticality</span>
+                    <strong>@Model.Criticality</strong>
+                </div>
+
+                <div class="field">
+                    <span>Equipment</span>
+                    <strong>@Model.Equipment</strong>
+                </div>
+            </div>
+        </div>
+
+        <!-- PEOPLE -->
+        <div class="details-section">
+            <h4>People & Organization</h4>
+
+            <div class="details-grid">
+                <div class="field">
+                    <span>Created By</span>
+                    <strong>
+                        @(Model.CreatedBy == null
+                                                ? "—"
+                                                : $"{Model.CreatedBy.Name} ({Model.CreatedBy.EmployeeId})")
+                    </strong>
+                </div>
+
+                <div class="field">
+                    <span>Technician</span>
+                    <strong>
+                        @(Model.Technician == null
+                                                ? "Unassigned"
+                                                : $"{Model.Technician.Name} ({Model.Technician.EmployeeId})")
+                    </strong>
+                </div>
+
+                <div class="field">
+                    <span>Department</span>
+                    <strong>@(Model.CreatedBy?.Department?.Name ?? "—")</strong>
+                </div>
+
+                <div class="field">
+                    <span>Company</span>
+                    <strong>@(Model.Company?.Name ?? "—")</strong>
+                </div>
+
+                @if (User.IsInRole("Admin"))
+                {
+                    <div class="field">
+                        <span>Country</span>
+                        <strong>@(Model.Company?.Country ?? "—")</strong>
+                    </div>
+                }
+            </div>
+        </div>
+
+        <!-- DATES -->
+        <div class="details-section">
+            <h4>Dates & Planning</h4>
+
+            <div class="details-grid">
+                <div class="field">
+                    <span>Request Date</span>
+                    <strong>@Model.RequestDate.ToString("g")</strong>
+                </div>
+
+                <div class="field">
+                    <span>Breakdown</span>
+                    <strong>@Model.BreakdownDate?.ToString("g")</strong>
+                </div>
+
+                <div class="field">
+                    <span>Required</span>
+                    <strong class="@(Model.RequiredResolutionDate < DateTime.Now && Model.Status != TicketStatus.Closed ? "late-date" : "")">
+                        @Model.RequiredResolutionDate?.ToString("g")
+                    </strong>
+                </div>
+
+                <div class="field">
+                    <span>Planned Date</span>
+                    <strong>@Model.PlannedDate?.ToString("g")</strong>
+                </div>
+
+                <div class="field">
+                    <span>Planned Time</span>
+                    <strong>@(Model.PlannedTime != null ? Model.PlannedTime + " h" : "—")</strong>
+                </div>
+
+                <div class="field">
+                    <span>Work Start</span>
+                    <strong>@Model.WorkStartDate?.ToString("g")</strong>
+                </div>
+
+                <div class="field">
+                    <span>Work End</span>
+                    <strong>@Model.WorkEndDate?.ToString("g")</strong>
+                </div>
+
+                <div class="field">
+                    <span>Resolution</span>
+                    <strong>@Model.ResolutionDate?.ToString("g")</strong>
+                </div>
+            </div>
+        </div>
+
+        <!-- PAUSES -->
+        @if (Model.Pauses != null && Model.Pauses.Any())
+        {
+            <div class="details-section">
+                <h4>Pause History</h4>
+
+                @foreach (var pause in Model.Pauses.OrderBy(p => p.PauseStart))
+                {
+                    <div class="mini-card">
+                        <strong>Paused:</strong> @pause.PauseStart.ToString("g")<br />
+                        <strong>Resumed:</strong> @(pause.ResumeDate?.ToString("g") ?? "Still paused")<br />
+                        <strong>Reason:</strong> @pause.Reason
+                    </div>
+                }
+            </div>
+        }
+
+        <!-- OBSERVATIONS -->
+        <div class="details-section">
+            <h4>Observations</h4>
+
+            @if (Model.Observations != null && Model.Observations.Any())
+            {
+                foreach (var obs in Model.Observations.OrderBy(o => o.CreatedAt))
+                {
+                    <div class="mini-card">
+                        <strong>@obs.User.Name</strong>
+                        <small>@obs.CreatedAt.ToLocalTime().ToString("g")</small>
+                        <p>@obs.Message</p>
+                    </div>
+                }
+            }
+            else
+            {
+                <p class="text-muted">No observations yet.</p>
+            }
+
+            <form asp-action="AddObservation" method="post" class="mt-3">
+                @Html.AntiForgeryToken()
+                <input type="hidden" name="ticketId" value="@Model.Id" />
+
+                <textarea name="message" class="form-control" rows="3" placeholder="Write an observation..." required></textarea>
+
+                <button type="submit" class="btn btn-primary mt-2">
+                    Add Observation
+                </button>
+            </form>
+        </div>
+
+        <!-- ACTIONS -->
+        <div class="details-actions">
+            <a asp-action="Edit" asp-route-id="@Model.Id" class="btn btn-primary">Edit</a>
+            <a asp-action="Index" class="btn btn-secondary">Back</a>
+        </div>
+
+    </div>
+</div>

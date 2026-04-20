@@ -1,0 +1,36 @@
+﻿@model UserPortal.Models.Ticket
+@{
+    ViewData["Title"] = "AssignTechnician";
+}
+
+<h1>AssignTechnician</h1>
+
+<h4>@Model.Title</h4>
+<p>@Model.Description</p>
+
+<form asp-action="AssignTechnician" method="post">
+    <input type="hidden" name="id" value="@Model.Id" />
+
+    <div class="form-group">
+        <label>Select Technician</label>
+        <select name="technicianId" class="form-control" asp-items="ViewBag.Technicians" required>
+        </select>
+    </div>
+    <div class="form-group mb-3">
+        <label>Planned Date</label>
+        <input type="date" name="plannedDate" class="form-control" required />
+    </div>
+
+    <div class="form-group mb-3">
+        <label>Estimated Duration (hours)</label>
+        <input type="number" name="plannedTime" step="0.25" min="0.25" required inputmode="decimal" />
+    </div>
+
+    <br />
+
+    <button type="submit" class="btn btn-primary">
+        Assign
+    </button>
+</form>
+
+<a asp-action="Index">Back</a>

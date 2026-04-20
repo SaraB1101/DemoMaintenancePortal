@@ -1,0 +1,81 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - Demo Maintenance Portal</title>
+
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/UserPortal.styles.css" asp-append-version="true" />
+
+    <link href="https://fonts.googleapis.com/css2?family=Fira+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+
+<body class="@ViewData["Title"]?.ToString()?.ToLower()">
+    <header>
+        <nav class="navbar navbar-light bg-white border-bottom shadow-sm">
+            <div class="container d-flex align-items-center">
+                <a class="navbar-brand mx-auto" asp-controller="Home" asp-action="Index">
+                    <img src="~/Images/logo.svg" alt="Demo Maintenance Portal Logo" style="height:70px;" />
+                </a> <div class="ms-auto">
+                    <div>
+                        @if (User.Identity.IsAuthenticated)
+                        {
+                            <button id="hamburgerBtn" class="custom-hamburger" type="button">
+                                <span></span>
+                                <span></span>
+                                <span></span>
+                            </button>
+                        }
+                        else
+                        {
+                            <!-- BOTÃO LOGIN -->
+                            <a class="login-btn"
+                               asp-area="Identity"
+                               asp-page="/Account/Login">
+                                Login
+                            </a>
+                        }
+                    </div>
+                </div>
+            </div>
+        </nav>
+        <div id="fullscreenMenu" class="fullscreen-menu">
+            <div class="menu-content">
+                <div class="menu-title">Demo Maintenance Portal</div>
+
+                <a asp-controller="Tickets" asp-action="Index">Maintenance Tickets</a>
+
+                @if (User.IsInRole("Admin"))
+                {
+                    <a class="nav-link" asp-controller="Admin" asp-action="Users">User Management</a>
+                    <a class="nav-link" asp-controller="Companies" asp-action="Index">Companies</a>
+                }
+                <span class="hello-text">
+                    Hello, @User.Identity.Name
+                </span>
+                <form asp-area="Identity" asp-page="/Account/Logout" method="post">
+                    <button type="submit" class="logout-btn"> Logout </button>
+                </form>
+            </div>
+        </div>
+    </header>
+    @if (ViewData["FullWidth"] as bool? == true)
+    {
+        <main>@RenderBody()</main>
+    }
+    else
+    {
+        <div class="container">
+            <main class="pb-3"> @RenderBody() </main>
+        </div>
+    }
+    <footer class="border-top footer text-muted">
+        <div class="container py-3 text-center"> &copy; 2026 - Demo Maintenance Portal - <a asp-area="" asp-controller="Home" asp-action="Privacy">Privacy</a> </div>
+    </footer>
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="~/js/site.js" asp-append-version="true"></script> @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

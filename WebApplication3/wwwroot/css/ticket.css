@@ -1,0 +1,540 @@
+﻿/* ============================= */
+/* GLOBAL LAYOUT OVERRIDES */
+/* ============================= */
+
+.container {
+    max-width: 100%;
+    padding-left: 10px;
+    padding-right: 10px;
+}
+
+.tickets-wrapper {
+    max-width: 100%;
+    margin: 20px 0 40px 0;
+    padding: 0;
+}
+
+/* ============================= */
+/* HEADER */
+/* ============================= */
+
+.tickets-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 25px;
+}
+
+.tickets-title {
+    font-size: 30px;
+    text-transform: uppercase;
+    color: #33593E;
+}
+
+.tickets-subtitle {
+    font-size: 16px;
+    opacity: 0.6;
+}
+
+/* ============================= */
+/* BUTTONS */
+/* ============================= */
+
+.ticket-create-btn {
+    padding: 8px 18px;
+    border-radius: 25px;
+    border: 1.5px solid #33593E;
+    color: #33593E;
+    text-decoration: none;
+    font-size: 13px;
+    letter-spacing: 0.08em;
+    transition: 0.3s;
+}
+
+    .ticket-create-btn:hover {
+        background: #e50a7d;
+        border-color: #e50a7d;
+        color: #fff;
+    }
+
+/* Action buttons (right panel) */
+.btn-action {
+    width: 100%;
+    height: 42px;
+    text-decoration: none; 
+    border: none;
+    border-radius: 10px;
+    background-color: #f3f4f6;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.2s ease;
+    cursor: pointer;
+}
+
+    .btn-action:hover {
+        transform: translateY(-1px);
+        text-decoration: none;
+    }
+
+    .btn-action.primary {
+        background: #3b82f6;
+        color: white;
+    }
+        .btn-action.primary:hover {
+            background: #2563eb; 
+        }
+
+
+    .btn-action.success {
+        background: #16a34a;
+        color: white;
+    }
+        .btn-action.success:hover {
+            background: #15803d; 
+        }
+
+    .btn-action.warning {
+        background: #f59e0b;
+        color: white;
+    }
+        .btn-action.warning:hover {
+            background: #d97706; 
+        }
+
+    .btn-action.danger {
+        background: #dc2626;
+        color: white;
+    }
+
+.btn-edit {
+    background-image: url('/images/pencil.png');
+    background-repeat: no-repeat;
+    background-position: center;
+    background-size: 18px;
+}
+
+    .btn-edit:hover {
+        background-color: #3b82f6;
+        background-image: url('/images/pencil-white.png'); /* optional */
+    }
+
+.btn-delete {
+    background-image: url('/images/bin.png');
+    background-repeat: no-repeat;
+    background-position: center;
+    background-size: 18px;
+}
+
+    .btn-delete:hover {
+        background-color: #dc2626;
+        background-image: url('/images/bin-white.png');
+    }
+/* ============================= */
+/* LAYOUT (FILTER + CONTENT) */
+/* ============================= */
+
+.tickets-layout {
+    display: flex;
+    gap: 30px;
+    align-items: flex-start;
+}
+
+.tickets-filters {
+    width: 250px;
+    background: #fff;
+    padding: 20px;
+    border-radius: 16px;
+    box-shadow: 0 8px 25px rgba(0,0,0,0.05);
+}
+
+/* ============================= */
+/* FILTERS */
+/* ============================= */
+
+.filter-group {
+    margin-bottom: 20px;
+}
+
+    .filter-group h5 {
+        font-size: 14px;
+        margin-bottom: 10px;
+        color: #33593E;
+    }
+
+    .filter-group label {
+        display: block;
+        font-size: 13px;
+        margin-bottom: 6px;
+        cursor: pointer;
+    }
+
+.filter-btn {
+    width: 100%;
+    padding: 10px;
+    border: none;
+    background: #33593E;
+    color: white;
+    border-radius: 10px;
+    font-weight: 600;
+}
+
+    .filter-btn:hover {
+        background: #2a4b34;
+    }
+
+/* ============================= */
+/* CARD LIST */
+/* ============================= */
+
+.tickets-cards {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    flex: 1;
+}
+
+/* ============================= */
+/* SINGLE TICKET CARD */
+/* ============================= */
+
+.ticket-card {
+    display: grid;
+    grid-template-columns: 140px 1fr 160px;
+    gap: 20px;
+    border-radius: 16px;
+    padding: 18px;
+    background: #ffffff;
+    border: 1px solid #e5e7eb;
+    box-shadow: 0 6px 20px rgba(0,0,0,0.04);
+    transition: 0.2s;
+}
+
+    .ticket-card:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+    }
+
+/* LEFT SIDE */
+.ticket-left {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.ticket-id {
+    background: #33593E;
+    border-radius: 10px;
+    color: white;
+    text-align: center;
+    padding: 15px;
+    font-size: 22px;
+    font-weight: bold;
+}
+
+.ticket-criticality,
+.ticket-status {
+    text-align: center;
+    padding: 12px;
+    font-weight: bold;
+    border-radius: 10px;
+}
+
+/* CONTENT */
+.ticket-content {
+    width: 100%;
+}
+
+/* GRID INSIDE CARD */
+.ticket-grid {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 10px;
+}
+
+/* FIELD BOX */
+.field {
+    border-radius: 10px;
+    border: 1px solid #e5e7eb;
+    padding: 10px;
+    background: #f8fafc;
+}
+
+    .field span {
+        font-size: 11px;
+        color: #6b7280;
+        margin-bottom: 3px;
+    }
+
+    .field strong {
+        font-size: 14px;
+        color: #111827;
+    }
+
+    .field.wide {
+        grid-column: span 2;
+    }
+
+/* ============================= */
+/* ACTIONS PANEL (RIGHT SIDE) */
+/* ============================= */
+
+.ticket-actions-panel {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    justify-content: center;
+}
+    .ticket-actions-panel form {
+        width: 100%;
+        margin: 0;
+    }
+        .ticket-actions-panel form button {
+            width: 100%;
+        }
+    .ticket-actions-panel button {
+        border: none;
+        outline: none;
+        box-shadow: none;
+    }
+/* ============================= */
+/* STATUS & CRITICALITY COLORS */
+/* ============================= */
+
+.crit-low {
+    background: #d4edda;
+    color: #155724;
+}
+
+.crit-medium {
+    background: #fff3cd;
+    color: #856404;
+}
+
+.crit-high {
+    background: #ffe5d0;
+    color: #9a3412;
+}
+
+.crit-critical {
+    background: #f8d7da;
+    color: #7f1d1d;
+}
+
+.ticket-status {
+    border-radius: 10px;
+    padding: 10px;
+    font-size: 13px;
+    letter-spacing: 0.03em;
+    box-shadow: inset 0 -2px rgba(0,0,0,0.1);
+}
+
+.ticket-status.bg-secondary { /* Pending */
+    background: #9ca3af;
+    color: white;
+}
+
+.ticket-status.bg-primary { /* In Progress */
+    background: #3b82f6;
+    color: white;
+}
+
+.ticket-status.bg-warning { /* Open */
+    background: #f59e0b;
+    color: white;
+}
+
+.ticket-status.bg-info { /* Awaiting Approval */
+    background: #06b6d4;
+    color: white;
+}
+
+.ticket-status.bg-closed { /* Closed */
+    background: #10b981;
+    color: white;
+}
+
+/* ============================= */
+/* UTILITIES */
+/* ============================= */
+
+.late-date {
+    color: #dc2626;
+    font-weight: 700;
+}
+
+.late-pill {
+    display: inline-block;
+    margin-top: 5px;
+    padding: 4px 10px;
+    border-radius: 999px;
+    background: #dc2626;
+    color: white;
+    font-size: 11px;
+    font-weight: 600;
+}
+
+
+.details-wrapper {
+    max-width: 1200px;
+    margin: 120px auto 40px;
+    padding: 0 20px;
+}
+
+.details-card {
+    background: white;
+    border-radius: 16px;
+    padding: 25px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+}
+
+.details-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+}
+
+.details-section {
+    margin-top: 25px;
+}
+
+    .details-section h4 {
+        margin-bottom: 10px;
+        color: #33593E;
+    }
+
+.details-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 10px;
+}
+
+/* STATUS BADGE BASE */
+.status-badge {
+    padding: 10px 18px;
+    border-radius: 999px;
+    font-weight: 700;
+    font-size: 14px;
+    letter-spacing: 0.5px;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    text-transform: uppercase;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+}
+
+/* STATUS COLORS */
+.status-Open {
+    background: #ffc107;
+    color: #fff;
+}
+
+.status-Pending {
+    background: #6c757d;
+    color: #fff;
+}
+
+.status-InProgress {
+    background: #0d6efd;
+    color: #fff;
+}
+
+.status-AwaitingApproval {
+    background: #17a2b8;
+    color: #000;
+}
+
+.status-Closed {
+    background: #198754;
+    color: #fff;
+}
+
+
+
+.field {
+    background: #f8fafc;
+    border: 1px solid #e5e7eb;
+    border-radius: 10px;
+    padding: 10px;
+}
+
+    .field span {
+        font-size: 11px;
+        color: #6b7280;
+    }
+
+    .field strong {
+        display: block;
+        font-size: 14px;
+    }
+
+    .field.wide {
+        grid-column: span 2;
+    }
+
+.mini-card {
+    background: #f1f5f9;
+    border-radius: 10px;
+    padding: 10px;
+    margin-bottom: 10px;
+}
+
+.details-actions {
+    margin-top: 25px;
+    display: flex;
+    gap: 10px;
+}
+
+.pagination {
+    display: flex;
+    justify-content: center;
+    gap: 8px;
+    margin-top: 30px;
+}
+
+.page-btn {
+    padding: 8px 14px;
+    border-radius: 8px;
+    background: #f3f4f6;
+    text-decoration: none;
+    color: #333;
+    font-size: 13px;
+    transition: 0.2s;
+}
+
+    .page-btn:hover {
+        background: #33593E;
+        color: white;
+    }
+
+    .page-btn.active {
+        background: #33593E;
+        color: white;
+        font-weight: 600;
+    }
+
+
+search-input {
+    margin-bottom: 20px;
+}
+
+.search-input h5 {
+    margin-bottom: 10px;
+    font-size: 0.9rem;
+    color: #555;
+}
+
+.search-input label {
+    display: block;
+    margin-bottom: 6px;
+    font-size: 0.85rem;
+    cursor: pointer;
+}
+
+.search-input input[type="text"] {
+    width: 100%;
+    padding: 8px;
+    border-radius: 6px;
+    border: 1px solid #ddd;
+}

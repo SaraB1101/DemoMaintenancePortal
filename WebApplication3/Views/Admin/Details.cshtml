@@ -1,0 +1,28 @@
+﻿@model UserPortal.Models.UserDetailsViewModel
+@using UserPortal.Helpers
+
+<h2>User Details</h2>
+
+<div class="card p-4">
+    <p><strong>Name:</strong> @Model.Name</p>
+    <p><strong>Email:</strong> @Model.Email</p>
+    <p><strong>Company:</strong> @Model.CompanyName</p>
+    <p><strong>Country:</strong> @Model.Country</p>
+    <p><strong>Employee ID:</strong> @Model.EmployeeId</p>
+    <p><strong>Employee Number:</strong> @Model.EmployeeNumber</p>
+    <p><strong>Taxpayer Number:</strong> @Model.TaxpayerNumber</p>
+    <p><strong>Role:</strong> @Model.Role</p>
+    <p><strong>Department:</strong> @Model.Department</p>
+    <p><strong>Gender:</strong> @Model.Gender</p>
+    <p><strong>Status:</strong> @(Model.IsActive ? "Active" : "Inactive")</p>
+    <p><strong>Created:</strong> @TimeHelper.TimeAgo(Model.CreatedAt)</p>
+    <p>
+        <strong>Last Edited:</strong>
+        @(Model.LastUpdatedAt.HasValue
+                ? TimeHelper.TimeAgo(Model.LastUpdatedAt.Value)
+                : "-")
+    </p>
+    
+</div>
+
+<a asp-action="Users" class="btn btn-secondary mt-3">Back</a>
